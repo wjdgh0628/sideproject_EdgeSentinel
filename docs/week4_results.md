@@ -1,4 +1,4 @@
-# EdgeSentinel 4주차 개발 및 검증 결과
+# EdgeSentinel 4단계 개발 및 검증 결과
 
 ## Day 1: 스키마 마이그레이션 (2026-12-17)
 

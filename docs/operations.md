@@ -19,7 +19,7 @@
    ```
    *(DX-M1 런타임 `dx-engine`은 사전 설치 버전을 유지합니다. `paho-mqtt==1.5.1` pip 빌드가 실패하는 환경에서는 sdist를 풀어 `PYTHONPATH=/path/to/paho-mqtt-1.5.1/src`로 지정해 사용할 수 있습니다.)*
 
-   > **가상환경에서는 실패할 수 있습니다.** `requirements.txt`의 `PyYAML==5.4.1`은 새 가상환경에서 소스 빌드 오류가 납니다([8주차 Day 1](week8_results.md)). Orange Pi에서는 시스템 Python과 apt의 `python3-yaml`을 사용하세요. NPU가 없는 PC에서 테스트나 데모만 돌릴 때는 `requirements-dev.txt`를 설치합니다([demo.md](demo.md)).
+   > **가상환경에서는 실패할 수 있습니다.** `requirements.txt`의 `PyYAML==5.4.1`은 새 가상환경에서 소스 빌드 오류가 납니다([8단계 Day 1](week8_results.md)). Orange Pi에서는 시스템 Python과 apt의 `python3-yaml`을 사용하세요. NPU가 없는 PC에서 테스트나 데모만 돌릴 때는 `requirements-dev.txt`를 설치합니다([demo.md](demo.md)).
 3. **모델 경로 확인:** `config/config.yaml`의 `detector.model_path`에 DXNN 모델 디렉터리가 존재하는지 확인합니다. 모델 파일은 저장소에 없으며 변환 명령과 체크섬은 [model_card.md](model_card.md)에 있습니다.
 4. **설치 스크립트 실행:**
    ```bash

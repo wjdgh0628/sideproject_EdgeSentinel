@@ -1,6 +1,6 @@
-# EdgeSentinel 5주차 개발 및 검증 결과
+# EdgeSentinel 5단계 개발 및 검증 결과
 
-> **5주차 마무리 요약**
+> **5단계 마무리 요약**
 > - **완료:** 통합 상태 JSON(`system_status.json` + `edgesentinel/system/status` + `show_status.py`), 읽기 전용 FastAPI 백엔드(`connect_ro`, 이벤트·스냅샷·센서·기간·통계 API, LAN Bearer 토큰 인증, `edgesentinel-backend.service`), 무의존 오프라인 단일 파일 대시보드(`backend/static/index.html`) 구현 완료.
 > - **검증:** 자동 단위+통합 테스트 **111/111 통과(`2.924s`)** 및 Orange Pi 실기기 7개 통합 시나리오(카메라·센서·상위/로컬 브로커 장애·서비스 재시작·`kill -9`·재부팅) **전 항목 통과**.
 > - **남은 한계:** 대시보드는 읽기 전용(원격 제어 미포함), 스냅샷 업링크 및 상위 중앙 서버 수신 서비스 미구현, 기본 운영 모드는 로컬 전용(`127.0.0.1:8000`, LAN 개방 시 수동 토큰 설정 필요).

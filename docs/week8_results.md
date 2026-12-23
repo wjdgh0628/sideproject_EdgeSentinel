@@ -1,4 +1,4 @@
-# EdgeSentinel 8주차 검증 결과
+# EdgeSentinel 8단계 검증 결과
 
 ## Day 1: 누구나 재현되는 환경 + CI
 
@@ -93,7 +93,7 @@ Orange Pi(Python 3.10.12): 244건 실행, 243 통과, 1 skip(Playwright).
 
 ### 1) 변경 사항
 - `README.md`: 처음 보는 사람 기준으로 다시 씀(130줄). README에서 뺀 센서 시뮬레이터·세션 유지 설명은 `operations.md`, 백엔드 토큰 설정은 `security.md`로 옮김.
-- `docs/architecture.md`, `docs/final_report.md` 추가. 수치는 새로 재지 않고 주차별 기록에서 옮김.
+- `docs/architecture.md`, `docs/final_report.md` 추가. 수치는 새로 재지 않고 단계별 기록에서 옮김.
 - `operations`, `analytics`, `api`, `mqtt_topics`, `model_card`, `security` 문서에서 현재 코드와 다른 설명을 고침. 토픽 이름, JSON, 설정값, 코드 동작은 바꾸지 않음.
 - `tests/test_week8.py`: 문서 점검 3건 추가(상대 링크, API 경로 누락, 추적 설정 예시와 `config.yaml` 일치).
 
@@ -126,7 +126,7 @@ Orange Pi(Python 3.10.12): 244건 실행, 243 통과, 1 skip(Playwright).
 | 추론이 35초 동안 매번 실패 | `degraded`, 재시작 대상 아님 | `degraded`, 재시작 대상으로 판정 |
 
 - `tests/test_week8_recovery.py`: 10건 추가. 전체 257건 중 256 통과, 1 skip(Playwright).
-- 7주차 테스트만 따로 돌리면 추적기 속도 시험(`test_11`, 기준 5ms)이 운영 AI가 도는 Pi에서 가끔 5.2~5.5ms로 넘음. 수정 전 코드도 같아서 이번 수정과는 무관함.
+- 7단계 테스트만 따로 돌리면 추적기 속도 시험(`test_11`, 기준 5ms)이 운영 AI가 도는 Pi에서 가끔 5.2~5.5ms로 넘음. 수정 전 코드도 같아서 이번 수정과는 무관함.
 - 실제 NPU 오류를 일으키거나 운영 중인 AI를 재시작하는 시험은 하지 않음.
 
 ## Day 5. 최종 점검과 v1.0.0
