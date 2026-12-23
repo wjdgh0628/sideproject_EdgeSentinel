@@ -4,7 +4,7 @@
 
 | 항목 | 값 |
 | --- | --- |
-| 모델명 | Ultralytics YOLO26n (INT8 DEEPX `.dxnn`, 3주차 100장 보정 재양자화) |
+| 모델명 | Ultralytics YOLO26n (INT8 DEEPX `.dxnn`, 3단계 100장 보정 재양자화) |
 | 배포 경로 (Orange Pi) | `/home/orangepi/models/yolo26n_w3_deepx_model` |
 | 이전 모델 보관 경로 | `/home/orangepi/models/yolo26n_w2_deepx_model` (32장), `/home/orangepi/models/yolo26n_week1_backup_deepx_model` |
 | 입력 크기 / 클래스 | `1 × 3 × 640 × 640`, COCO 80개 클래스 (이벤트 대상: `person`, `bicycle`, `car`) |
@@ -23,16 +23,16 @@ yolo export model=yolo26n.pt format=deepx imgsz=640 data=calib100.yaml
 ### SHA-256 체크섬
 
 ```text
-# 3주차 채택 모델 (100장 보정, yolo26n_w3_deepx_model)
+# 3단계 채택 모델 (100장 보정, yolo26n_w3_deepx_model)
 9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef  yolo26n.pt
 8271d923fdd7c7fa9c14f8ff220600ba636b97ec8235f4f5370b0a8f044dfa4c  yolo26n_w3_deepx_model/yolo26n.dxnn
 147fee6797e34f43e277e360bf82a54b8d83630ce0e05fb2e08f4006c708c566  yolo26n_w3_deepx_model/config.json
 41bc3cdabb32f2de5fa7020e4d4bdfc293122eabb8f54a88e04f1f746aab6bc8  yolo26n_w3_deepx_model/metadata.yaml
 
-# 2주차 비교 모델 (32장 보정, yolo26n_w2_deepx_model)
+# 2단계 비교 모델 (32장 보정, yolo26n_w2_deepx_model)
 c5eeaee4ac873c3b193d514b689c397ac8490a2463001a2d6770d0dac3452781  yolo26n_w2_deepx_model/yolo26n.dxnn
 
-# 1주차 비교 기준 모델 (yolo26n_deepx_model / backup)
+# 1단계 비교 기준 모델 (yolo26n_deepx_model / backup)
 f8cbd440f089863f6b9a0f97a5c8fcb49e508b5020f48095282cc69bd4798dca  yolo26n_deepx_model/yolo26n.dxnn
 ```
 
@@ -44,8 +44,8 @@ f8cbd440f089863f6b9a0f97a5c8fcb49e508b5020f48095282cc69bd4798dca  yolo26n_deepx_
 
 | 모델 | `all` mAP50-95 | `person` mAP50-95 | `bicycle` mAP50-95 | `car` mAP50-95 | `yolo val` 추론 시간 (3회 평균 / 범위) |
 | --- | --- | --- | --- | --- | --- |
-| 2주차 INT8 (32장, `yolo26n_w2`) | `0.498` | `0.567` | `0.197` | `0.0643` | `58.23 ms` (`55.5 ~ 61.3 ms`: 61.3 / 55.5 / 57.9) |
-| **3주차 INT8 (100장, `yolo26n_w3`)** | **`0.498`** | **`0.566`** | `0.188` | `0.0774` | **`58.20 ms`** (`56.9 ~ 60.4 ms`: 56.9 / 60.4 / 57.3) |
+| 2단계 INT8 (32장, `yolo26n_w2`) | `0.498` | `0.567` | `0.197` | `0.0643` | `58.23 ms` (`55.5 ~ 61.3 ms`: 61.3 / 55.5 / 57.9) |
+| **3단계 INT8 (100장, `yolo26n_w3`)** | **`0.498`** | **`0.566`** | `0.188` | `0.0774` | **`58.20 ms`** (`56.9 ~ 60.4 ms`: 56.9 / 60.4 / 57.3) |
 
 `bicycle`/`car`는 각 2장이라 클래스별 수치는 참고용이며, 채택 판단은 `all`과 `person` 기준.
 

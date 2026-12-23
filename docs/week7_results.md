@@ -1,6 +1,6 @@
-# EdgeSentinel 7주차 개발 및 검증 결과
+# EdgeSentinel 7단계 개발 및 검증 결과
 
-> 기준: 6주차 종료 커밋 `7ace92b` 이후. DXRT/드라이버/FW/`dx-engine`/모델 파일 및 `ai_engine/npu_adapter.py` 추론 경로 미변경, 새 pip 패키지 미추가.
+> 기준: 6단계 종료 커밋 `7ace92b` 이후. DXRT/드라이버/FW/`dx-engine`/모델 파일 및 `ai_engine/npu_adapter.py` 추론 경로 미변경, 새 pip 패키지 미추가.
 
 ## Day 1: 경량 IoU 객체 추적기 및 추적 기반 카메라 이벤트 (2026-12-21)
 
@@ -218,7 +218,7 @@
 | `zones.plaza.dwell` | 6 | `[0..2]` | **FAIL** |
 | `events.person_detected` | 73 | `[35..45]` | **FAIL** |
 
-- **원인**: 라인 `in/out`은 모두 육안 기대 범위에 들어왔으나, DX-M1 INT8 모델의 원거리 소형 보행자(≤80px) 탐지 끊김으로 인해 `person_detected`와 `plaza.enter`가 실제보다 높게 남고, `max_missed_sec=3.0`에서 혼잡 구간 인접 보행자가 같은 트랙으로 이어지며 `plaza.dwell`이 6건으로 증가함. 완전한 해소는 모델·해상도 개선(8주차 이후 과제)이 필요.
+- **원인**: 라인 `in/out`은 모두 육안 기대 범위에 들어왔으나, DX-M1 INT8 모델의 원거리 소형 보행자(≤80px) 탐지 끊김으로 인해 `person_detected`와 `plaza.enter`가 실제보다 높게 남고, `max_missed_sec=3.0`에서 혼잡 구간 인접 보행자가 같은 트랙으로 이어지며 `plaza.dwell`이 6건으로 증가함. 완전한 해소는 모델·해상도 개선(8단계 이후 과제)이 필요.
 
 ## Day 5: 통합 테스트 + 성능 비교 + 실기기 검증
 
@@ -228,7 +228,7 @@
   2. 구역 내 0.6초 가림 → 같은 `track_id` 유지, `zone_enter` 추가 0, 체류 유지
   3. 재시작 시 추적기·구역·라인 초기화 → 서 있는 사람에 대해 `person_detected` 1 + `zone_enter` 1 추가 발생(정상 동작 고정)
   4. `events.mode: filter` 회귀 (구역·라인 이벤트 0, `analytics.json` `mode="filter"`)
-  5. 6주차 보존 정리(31일 전 `line_cross`/`zone_dwell` 삭제) 후 `/api/analytics/lines` 일관성
+  5. 6단계 보존 정리(31일 전 `line_cross`/`zone_dwell` 삭제) 후 `/api/analytics/lines` 일관성
   6. 자기 교차 구역·선 위 `in_point` 설정 → `check_startup_config` 종료 코드 2
   7. `data/clips/vtest_dets_yolo26n_w3.jsonl` 오프라인 회귀 테스트(`walkway 4/9`, `person 73`, `plaza 44/6`)
 - 전체 테스트: **230건 실행, 229건 통과, 1건 skip** (`playwright` 미설치).
@@ -244,7 +244,7 @@
 
 ### 3) 실기기 7개 시나리오 확인 (2026-12-22 KST)
 - 사전 상태(11:56:55): `show_status.py` `overall=ok`, 5종 서비스 `active`, 운영 DB `5,028건` (`line_cross: 59`, `person_detected: 4,554`, `zone_enter: 287`, `zone_dwell: 71` 등).
-- 재생 영상: OpenCV 샘플 `data/clips/vtest.avi` (768×576, 10fps, 79.5초, 원거리 광장 보행 화각 — 얼굴 식별 불가, 8주차 데모 재사용을 위해 `data/clips/`에 유지, `.gitignore` 대상).
+- 재생 영상: OpenCV 샘플 `data/clips/vtest.avi` (768×576, 10fps, 79.5초, 원거리 광장 보행 화각 — 얼굴 식별 불가, 8단계 데모 재사용을 위해 `data/clips/`에 유지, `.gitignore` 대상).
 
 | # | 시나리오 | 시각 (KST) | 관찰 수치 / 확인 내용 | 판정 |
 | :-: | --- | --- | --- | :---: |
@@ -257,5 +257,5 @@
 | 7 | 재부팅 1회 | 12:02:20~12:03:01 | `sudo reboot` 후 5종 서비스 모두 `active`, `analytics.json`(`15.8 fps`, `door in=0/out=0`)·`preview.jpg`(38,341B) 갱신 재개, `show_status.py` AI 줄 정상 | **통과** |
 
 ### 4) 발견한 문제와 조치
-- 7주차 Day 5 검증 중 신규 코드 결함은 발견되지 않음.
-- 원거리 소형 보행자(≤80px)에서의 DX-M1 INT8 탐지 끊김에 따른 ID 분할은 알려진 한계로 `docs/analytics.md`와 `docs/week7_results.md`에 기록하고 8주차 이후 개선 과제로 유지.
+- 7단계 Day 5 검증 중 신규 코드 결함은 발견되지 않음.
+- 원거리 소형 보행자(≤80px)에서의 DX-M1 INT8 탐지 끊김에 따른 ID 분할은 알려진 한계로 `docs/analytics.md`와 `docs/week7_results.md`에 기록하고 8단계 이후 개선 과제로 유지.

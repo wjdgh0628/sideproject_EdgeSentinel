@@ -1,4 +1,4 @@
-# EdgeSentinel 3주차 구현 및 실기기 검증 결과
+# EdgeSentinel 3단계 구현 및 실기기 검증 결과
 
 - **측정 일시:** 2026-12-17
 - **측정 장비:** Orange Pi 5 Plus (RK3588, Ubuntu 22.04, Python 3.10.12) + DEEPX DX-M1 (`DXRT 3.5.0`, `RT Driver 2.7.0`, `FW 2.7.6`, `dx-engine 3.5.0` 변경 없음)
@@ -14,7 +14,7 @@ python3 -m unittest tests/test_resilience.py tests/test_event_*.py tests/test_we
   - `test_health_states_and_instance_id` (`ok`, `stalled`, `degraded`, `unknown`, `instance_id`)
   - `test_retention_updates_db_before_deleting_files` (DB 갱신 실패 시 파일 보존 + 성공 시 DB `NULL` 선갱신 후 삭제)
   - `test_restart_limit` (`RestartLimiter(2, 600)`)
-  - 기존 1·2주차 테스트 18건 유지
+  - 기존 1·2단계 테스트 18건 유지
 
 ## 2. systemd 서비스 기동 및 시스템 MQTT 실측
 
@@ -49,11 +49,11 @@ python3 -m unittest tests/test_resilience.py tests/test_event_*.py tests/test_we
 | 2 | **monitor 종료 (LWT)** | `sudo systemctl kill -s SIGKILL edgesentinel-monitor` → `mosquitto_sub -t edgesentinel/system/health -C 1 -v` | `12:48:35 ~ 12:48:48` | `ai_engine` 변동 없음 (`PID 16300`, `ebe6f5cc7793`), `monitor` 자동 재시작 | 직후 retain: `{"monitor": "offline", "ai_engine": "unknown"}` → 복구 후: `{"monitor": "online", "ai_engine": "ok", "instance_id": "ebe6f5cc7793"}` | **통과** |
 | 3 | **재시작 한도 (4회)** | `reset-failed` 후 10분 내 running 상태에서 `SIGSTOP` 4회 반복 → 4회차 15초 중복 체크 → `SIGCONT` 해제 → `edgesentinel-recovery` 재시작 | `12:54:58 ~ 12:58:13` | `17269 (1487f780b3e2)` → `17555 (0d8b1fac681d)` → `17668 (8717db52efec)` → `17772 (46ce90320a21)` (4회차 유지) | 1~3회차 `kill_for_restart`, 4회차 `limit_reached` **1회만 발행**(15초간 `NO_DUPLICATE`), `SIGCONT` 후 `health: ok` *(참고: 직전 연속 실행에서는 시험 1 재시작과 합산되어 systemd `StartLimitBurst=5`가 먼저 작동함)* | **통과** |
 | 4 | **카메라 분리·재연결** | 사용자 USB 카메라 분리 → 30초 이상 관찰 → USB 카메라 재연결 | `12:58:51 ~ 12:59:54` | 재시작 없음 (`PID 17772`, `46ce90320a21` 유지, `frames: 531 → 707`) | 분리 후 `/dev/video0` 제거, `12:59:17` `health: degraded` → 재연결 후 `/dev/video0` 번호 동일 복구, `12:59:52` `health: ok` | **통과** |
-| 5 | **2주차 재시험 (30분)** | 서비스 3종 중지 → `python3 ai_engine/main.py --duration 1800 --no-show` → 서비스 3종 재시작 | `13:00:15 ~ 13:30:29` | 단독 실행(`exit 0`) 후 서비스 3종 모두 `active` 복구 | `frames=24145 (13.4 fps)`, `avg_infer=60.51ms`, `created=29`, `suppressed=11811`, `snapshot/db/mqtt=29/0`, `--unpublished=0` (이전 146건 대비 감소, 장면 조건 상이) | **통과** |
+| 5 | **2단계 재시험 (30분)** | 서비스 3종 중지 → `python3 ai_engine/main.py --duration 1800 --no-show` → 서비스 3종 재시작 | `13:00:15 ~ 13:30:29` | 단독 실행(`exit 0`) 후 서비스 3종 모두 `active` 복구 | `frames=24145 (13.4 fps)`, `avg_infer=60.51ms`, `created=29`, `suppressed=11811`, `snapshot/db/mqtt=29/0`, `--unpublished=0` (이전 146건 대비 감소, 장면 조건 상이) | **통과** |
 | 6 | **장시간 (2시간)** | - | - | - | - | **사용자 결정으로 생략** (30분 테스트까지만 진행) |
 | 7 | **재부팅 후 자동 시작** | `sudo reboot` (`14:10:25 KST`) → 재접속 후 `uptime -s`, `systemctl show`, `mosquitto_sub`, `/dev/video0`, DB/spool, `journalctl -b -u edgesentinel-recovery` 확인 | `14:10:25 ~ 14:12:41` (부팅 `14:12:08`) | 서비스 3종 모두 부팅 후 `+8초`(`14:12:16`) `active` (`ai PID 1555`, `instance_id=79cd57fbae72`), `/dev/video0` 인식 및 `frames: 71 → 122` (+3초), recovery 불필요 `kill_for_restart` 0건 | 첫 `health: ok` `14:12:34` (부팅 후 `+26초`, `monitor: online`, `ai_engine: ok`, `79cd57fbae72`); DB `658 → 659건`(재부팅 전 마지막 이벤트 `bc0a0cd6-c8cc-424f-a853-dcd590a4f7ea` 유지 + 부팅 후 1건 추가), 스냅샷 `658 → 659개`, 미발행 `0건`, spool `0개` | **통과** |
 
-## 5. 3주차 코드 미비점 4가지 보완 검증 (2026-12-17)
+## 5. 3단계 코드 미비점 4가지 보완 검증 (2026-12-17)
 
 1. **이벤트 대상 클래스 확대 (`26eca9c`):**
    - `config/config.yaml`: `events.classes: ["person", "bicycle", "car"]`, `class_thresholds` (`person: 0.5`, `bicycle: 0.45`, `car: 0.45`) 적용

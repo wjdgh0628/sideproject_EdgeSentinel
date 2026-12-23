@@ -1,4 +1,4 @@
-# EdgeSentinel 6주차 개발 및 검증 결과
+# EdgeSentinel 6단계 개발 및 검증 결과
 
 ## Day 1: 센서 알림 상태 기반 전환 및 상세값 `details` (2026-12-21)
 

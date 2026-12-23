@@ -39,12 +39,12 @@
 
 | 항목 | 값 | 조건 | 근거 |
 | --- | --- | --- | --- |
-| 30분 연속 실행 | 24,508프레임, 13.6fps, 오류 0 | 2주차 모델, 추적 기능 추가 전 | [2주차 3절](docs/week2_results.md) |
+| 30분 연속 실행 | 24,508프레임, 13.6fps, 오류 0 | 2단계 모델, 추적 기능 추가 전 | [2단계 3절](docs/week2_results.md) |
 | 모델 정확도 (mAP50-95) | 전체 0.498, 사람 0.566 | INT8, COCO128 중 86장 | [모델 카드 2절](docs/model_card.md) |
-| 장애 후 프레임 처리 재개 | 강제 종료 9.4초, 멈춤 41.0초 | 각 1회 | [8주차 Day 3](docs/week8_results.md) |
-| 상위 서버 전달 | 835건, 중복 0 | 같은 장치의 시험용 브로커 | [4주차 Day 2~3](docs/week4_results.md) |
-| 분석 기능 부하 | fps -3.2%, 프레임당 1.65ms | `vtest.avi` 재생 | [7주차 Day 5](docs/week7_results.md) |
-| 영상 속 집계 | 라인 통과 in 4 / out 9(눈으로 센 범위 안), **사람 73건(눈으로 센 35~45명보다 많음)** | `vtest.avi` 재생 | [7주차](docs/week7_results.md) |
+| 장애 후 프레임 처리 재개 | 강제 종료 9.4초, 멈춤 41.0초 | 각 1회 | [8단계 Day 3](docs/week8_results.md) |
+| 상위 서버 전달 | 835건, 중복 0 | 같은 장치의 시험용 브로커 | [4단계 Day 2~3](docs/week4_results.md) |
+| 분석 기능 부하 | fps -3.2%, 프레임당 1.65ms | `vtest.avi` 재생 | [7단계 Day 5](docs/week7_results.md) |
+| 영상 속 집계 | 라인 통과 in 4 / out 9(눈으로 센 범위 안), **사람 73건(눈으로 센 35~45명보다 많음)** | `vtest.avi` 재생 | [7단계](docs/week7_results.md) |
 
 ## 구조
 
@@ -127,7 +127,7 @@ DX-RT, 드라이버, 펌웨어, `dx-engine`은 서로 맞춰 확인한 버전이
 
 - **사용 문서**: [데모](docs/demo.md) · [설치·운영](docs/operations.md) · [보안](docs/security.md) · [영상 분석](docs/analytics.md) · [REST API](docs/api.md) · [MQTT 토픽](docs/mqtt_topics.md) · [모델 카드](docs/model_card.md)
 - **설계와 결과**: [구조](docs/architecture.md) · [최종 보고서](docs/final_report.md) · [변경 기록](CHANGELOG.md)
-- **개발 기록**: [2주차](docs/week2_results.md) · [3주차](docs/week3_results.md) · [4주차](docs/week4_results.md) · [5주차](docs/week5_results.md) · [6주차](docs/week6_results.md) · [7주차](docs/week7_results.md) · [8주차](docs/week8_results.md)
+- **개발 기록**(파일 이름의 `week` 숫자는 단계 번호): [2단계](docs/week2_results.md) · [3단계](docs/week3_results.md) · [4단계](docs/week4_results.md) · [5단계](docs/week5_results.md) · [6단계](docs/week6_results.md) · [7단계](docs/week7_results.md) · [8단계](docs/week8_results.md)
 
 ## 라이선스
 

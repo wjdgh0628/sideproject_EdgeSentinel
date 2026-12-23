@@ -1,4 +1,4 @@
-# EdgeSentinel 2주차 실측 및 검증 결과
+# EdgeSentinel 2단계 실측 및 검증 결과
 
 - **측정 일시:** 2026-12-17
 - **측정 장비:** Orange Pi 5 Plus (RK3588, Ubuntu 22.04, Python 3.10.12) + DEEPX DX-M1 + ABKO APC925 QHD WEBCAM (`/dev/video0`, `1280×720 MJPG @ 30fps`)
@@ -18,7 +18,7 @@
 
 | 지표 | 수집 방법 | 실측 결과 |
 | --- | --- | --- |
-| 신규 모델 단독 추론 (50회, 전·후처리 포함) | `verify_npu_detector.py --camera --runs 50` | **평균 `75.02 ms`** (최소 `63.84 ms`, 최대 `86.73 ms`) *(1주차 기존 모델 20회 `71.88 ms`와 실행 횟수·장면·온도 등 조건이 같지 않을 수 있음)* |
+| 신규 모델 단독 추론 (50회, 전·후처리 포함) | `verify_npu_detector.py --camera --runs 50` | **평균 `75.02 ms`** (최소 `63.84 ms`, 최대 `86.73 ms`) *(1단계 기존 모델 20회 `71.88 ms`와 실행 횟수·장면·온도 등 조건이 같지 않을 수 있음)* |
 | 신규 모델 `yolo val` 추론 (`coco128.yaml`) | `yolo val` | **`56.2 ms`** (전처리 `4.0 ms`, 후처리 `0.7 ms`; 기존 INT8 `60.3 ms` 대비 `yolo val` 기준 속도 개선) |
 | 파이프라인 평균 추론 / FPS (16.3초 실행) | 종료 요약 `avg_infer` / FPS | **`59.80 ms` / `12.9 fps`** (`209 frames`, `1280×720 MJPG`) |
 | NPU 사용 여부 | `get_backend_info()` | **`using_dx_m1_npu=True`, `cpu_fallback=False`** (`DeepXBackend`, `InferenceEngine`, `/dev/dxrt0`, `dxcli -s` NPU `36~37°C`) |
